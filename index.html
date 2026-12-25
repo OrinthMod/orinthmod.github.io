@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>orith: a mod for Hypixel SkyBlock</title>
+<meta name="description" content="A mining and quality-of-life mod for Hypixel SkyBlock.">
+<meta property="og:title" content="orith: a mod for Hypixel SkyBlock">
+<meta property="og:description" content="A mining and quality-of-life mod for Hypixel SkyBlock.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://orithclient.github.io/">
+<meta property="og:image" content="https://orithclient.github.io/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#071019">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html" aria-label="orith, home"><canvas data-head width="16" height="16" aria-hidden="true"></canvas><span>orith</span></a>
+<nav class="nav" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="features.html">Features</a><a href="download.html">Download</a><a href="faq.html">FAQ</a></nav>
+</div></header>
+<main id="main">
+<div class="hero"><canvas class="sky" data-sky aria-hidden="true"></canvas>
+<div class="wrap"><div class="copy"><h1>orith</h1>
+<p class="lede">A mining and quality-of-life mod for Hypixel SkyBlock.</p>
+<div class="row"><a class="btn main" href="download.html">Download</a><a class="btn" href="features.html">Features</a></div></div>
+<canvas class="stander" data-golem="mining" width="35" height="23" role="img" aria-label="The orith golem cracking open a geode"></canvas></div>
+</div>
+<div class="ground"><div class="wrap">
+<div class="shot"><video src="assets/video/menu.mp4" poster="assets/video/menu.webp" width="1648" height="896" muted loop playsinline preload="auto" aria-label="Clicking through the pages of the orith settings menu"></video></div>
+<p class="under">Press <code>K</code> or type <code>/orith</code> to open the menu.</p>
+</div></div>
+
+<section class="wrap"><h2>Maps</h2>
+<p class="intro">Zoom in or show the whole area, turn place names on or off, and move or resize it.</p>
+<div class="maps">
+<figure><img src="assets/img/map-dwarven.webp" width="405" height="405" loading="lazy" alt="Map around the Cliffside Veins and Lava Springs"><figcaption><strong>Dwarven Mines</strong></figcaption></figure>
+<figure><img src="assets/img/map-glacite.webp" width="405" height="405" loading="lazy" alt="Map of the tunnels with the gemstone veins marked"><figcaption><strong>Glacite Tunnels</strong></figcaption></figure>
+<figure><img src="assets/img/map-hollows.webp" width="405" height="405" loading="lazy" alt="Map of the Hollows with the Temple, Divan, King, Khazad, City and Grotto marked"><figcaption><strong>Crystal Hollows</strong></figcaption></figure>
+</div></section>
+
+<section class="band"><div class="wrap show">
+<div><h2>Trackers</h2><p class="intro">Commissions, forge timers, the Sky Mall buff, and XP and powder per hour.</p></div>
+<div class="hud two"><img src="assets/img/hud-commissions.webp" width="516" height="183" loading="lazy" alt="Commissions panel: Corpse Looter done, Peridot Gemstone Collector 45%, Mineshaft Explorer 20%"><img src="assets/img/hud-forge.webp" width="528" height="164" loading="lazy" alt="Forge timers: Refined Diamond ready, Gemstone Mixture 2h 5m"><img src="assets/img/hud-skymall.webp" width="416" height="120" loading="lazy" alt="Sky Mall: +50 Mining Fortune, 12:34 left"><div class="hud"><img src="assets/img/hud-mining.webp" width="312" height="57" loading="lazy" alt="Mining XP 1.21M per hour"><img src="assets/img/hud-pet.webp" width="339" height="57" loading="lazy" alt="Scatha pet XP 2.90M per hour"></div></div>
+</div></section>
+
+<section class="wrap"><h2>Highlights</h2>
+<div class="maps">
+<figure><img src="assets/img/photo-timer.webp" width="960" height="720" loading="lazy" alt="A gemstone block filling up in red, at 10 of 19 ticks"><figcaption><strong>Block timer</strong><ul><li>Counts the ticks</li><li>Changes color before the break</li><li>Optional sound</li></ul></figcaption></figure>
+<figure><img src="assets/img/photo-ghost.webp" width="960" height="720" loading="lazy" alt="A ghost glowing bright blue"><figcaption><strong>Ghosts</strong><ul><li>Easy to see</li><li>Set how bright</li></ul></figcaption></figure>
+<figure><img src="assets/img/photo-chest.webp" width="960" height="720" loading="lazy" alt="A treasure chest with a yellow outline and 59s above it"><figcaption><strong>Treasure chests</strong><ul><li>Time left</li><li>Shows where to look</li></ul></figcaption></figure>
+</div></section>
+
+<section class="wrap pairs">
+<div><h2>Chat</h2><p class="intro">Backgrounds for party and guild chat. Hide messages you don&#8217;t want to see.</p><img src="assets/img/hud-chat.webp" width="830" height="162" loading="lazy" alt="Chat with party messages on blue and guild messages on green"></div>
+<div><h2>Loadouts</h2><p class="intro">Save your inventory and see what&#8217;s missing or in the wrong slot.</p><img src="assets/img/hud-loadout.webp" width="493" height="189" loading="lazy" alt="Loadout panel: one item in the wrong slot, one missing"></div>
+</section>
+
+<section class="wrap" id="golem"><h2>Golem</h2>
+<p class="intro">He works next to you and unlocks new stuff the longer you grind.</p>
+<div class="golem"><button class="stage" id="stage" type="button" aria-label="Pet the golem"><canvas width="34" height="36"></canvas></button>
+<div class="closet">
+<div><h3>Hats</h3><div class="tiles" id="hats"></div></div><div><h3>Body</h3><div class="tiles" id="body"></div></div><div><h3>Hands</h3><div class="tiles" id="hands"></div></div><div><h3>Rare</h3><div class="tiles" id="rare"></div></div>
+<p class="wearing" id="wearing" aria-live="polite"></p></div></div>
+<div class="jobs">
+<figure><canvas data-golem="mining" width="35" height="23" role="img" aria-label="The golem mining"></canvas><figcaption>Mining</figcaption></figure>
+<figure><canvas data-golem="farming" width="31" height="23" role="img" aria-label="The golem farming wheat"></canvas><figcaption>Farming</figcaption></figure>
+<figure><canvas data-golem="foraging" width="34" height="23" role="img" aria-label="The golem chopping a tree"></canvas><figcaption>Foraging</figcaption></figure>
+<figure><canvas data-golem="fishing" width="33" height="23" role="img" aria-label="The golem fishing"></canvas><figcaption>Fishing</figcaption></figure>
+<figure><canvas data-golem="combat" width="32" height="23" role="img" aria-label="The golem bonking a slime"></canvas><figcaption>Combat</figcaption></figure>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p>orith MIT</p>
+<p class="row"><a data-link="modrinth" hidden>Modrinth</a><a data-link="curseforge" hidden>CurseForge</a><a data-link="github" hidden>GitHub</a><a data-link="discord" hidden>Discord</a></p>
+</div></footer>
+<script src="js/golem-data.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
