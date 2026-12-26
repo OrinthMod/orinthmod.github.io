@@ -1,4 +1,4 @@
-"""Makes the data of the item list (assets/orith/items.json.gz) from a download of the NotEnoughUpdates repository (MIT).
+"""Makes the data of the item list (assets/orinth/items.json.gz) from a download of the NotEnoughUpdates repository (MIT).
 
     python -I tools/make_items.py NotEnoughUpdates-REPO-master.zip [where to write it]
 
@@ -15,7 +15,7 @@ import re
 import sys
 import zipfile
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'resources', 'assets', 'orith', 'items.json.gz')
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'resources', 'assets', 'orinth', 'items.json.gz')
 DYES = 'black red green brown blue purple cyan light_gray gray pink lime yellow light_blue magenta orange white'.split()
 # What the names and numbers of old versions are called today. Only for what has no picture that the game itself knows.
 OLD = {'golden_horse_armor': 'golden_horse_armor', 'yellow_flower': 'dandelion', 'deadbush': 'dead_bush', 'melon': 'melon_slice',

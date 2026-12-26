@@ -1,8 +1,8 @@
 /* Links that show up on the site. Fill one in and its button appears everywhere; leave it empty and it stays hidden.
    Until Modrinth or CurseForge is filled in, the download page says "Coming soon". */
 const LINKS = {
-  modrinth: "https://modrinth.com/mod/orith",
-  curseforge: "https://www.curseforge.com/minecraft/mc-mods/orith",
+  modrinth: "https://modrinth.com/mod/orinth",
+  curseforge: "https://www.curseforge.com/minecraft/mc-mods/orinth",
   github: "",
   discord: ""
 };

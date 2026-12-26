@@ -1,4 +1,4 @@
-The item list of Orith (assets/orith/items.json.gz) is made from the data of the
+The item list of Orinth (assets/orinth/items.json.gz) is made from the data of the
 NotEnoughUpdates repository, https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO,
 which is under this license:
 
