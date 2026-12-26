@@ -1,0 +1,39 @@
+# Belongs in .github/workflows/ of the website repository. Keeps the lowest prices of the Auction House up to date for the mod.
+# They are alone on the branch "prices", which is replaced every time, so that the history of the website stays as it is.
+name: Prices
+
+on:
+  schedule:
+    - cron: "2-59/5 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["prices/**", ".github/workflows/prices.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prices
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the file
+        run: |
+          mkdir "$RUNNER_TEMP/out"
+          python3 -I prices/make_prices.py "$RUNNER_TEMP/out/v1.json.gz"
+      - name: Replace the old one
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/out"
+          git init -q -b prices
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add v1.json.gz
+          git commit -q -m "Prices"
+          git push -q --force "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" prices
