@@ -1,0 +1,29 @@
+# Belongs in .github/workflows/ of the website repository. Keeps items/v1.json.gz up to date, where the mod looks for new items.
+name: Item list
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the list
+        run: |
+          curl -sSfL --retry 3 -o "$RUNNER_TEMP/repo.zip" https://codeload.github.com/NotEnoughUpdates/NotEnoughUpdates-REPO/zip/refs/heads/master
+          python3 -I items/make_items.py "$RUNNER_TEMP/repo.zip" items/v1.json.gz
+      - name: Save it if something changed
+        run: |
+          git add items/v1.json.gz
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the item list"
+          git push
