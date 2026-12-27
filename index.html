@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>orinth: a mod for Hypixel SkyBlock</title>
-<meta name="description" content="A mining and quality-of-life mod for Hypixel SkyBlock.">
-<meta property="og:title" content="orinth: a mod for Hypixel SkyBlock">
-<meta property="og:description" content="A mining and quality-of-life mod for Hypixel SkyBlock.">
+<title>Orinth: a mod for Hypixel SkyBlock</title>
+<meta name="description" content="Dungeons, mining, menus and more for Hypixel SkyBlock.">
+<meta property="og:title" content="Orinth: a mod for Hypixel SkyBlock">
+<meta property="og:description" content="Dungeons, mining, menus and more for Hypixel SkyBlock.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://orinthmod.github.io/">
 <meta property="og:image" content="https://orinthmod.github.io/assets/img/share.jpg">
@@ -18,39 +18,58 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="index.html" aria-label="orinth, home"><canvas data-head width="16" height="16" aria-hidden="true"></canvas><span>orinth</span></a>
+<a class="brand" href="index.html" aria-label="Orinth, home"><canvas data-head width="16" height="16" aria-hidden="true"></canvas><span>Orinth</span></a>
 <nav class="nav" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="features.html">Features</a><a href="download.html">Download</a><a href="faq.html">FAQ</a></nav>
 </div></header>
 <main id="main">
 <div class="hero"><canvas class="sky" data-sky aria-hidden="true"></canvas>
-<div class="wrap"><div class="copy"><h1>orinth</h1>
-<p class="lede">A mining and quality-of-life mod for Hypixel SkyBlock.</p>
+<div class="wrap"><div class="copy"><h1>Orinth</h1>
+<p class="lede">Dungeons, mining, menus and more for Hypixel SkyBlock.</p>
 <div class="row"><a class="btn main" href="download.html">Download</a><a class="btn" href="features.html">Features</a></div></div>
-<canvas class="stander" data-golem="mining" width="35" height="23" role="img" aria-label="The orinth golem cracking open a geode"></canvas></div>
+<canvas class="stander" data-golem="mining" width="35" height="23" role="img" aria-label="The Orinth golem cracking open a geode"></canvas></div>
 </div>
 <div class="ground"><div class="wrap">
-<div class="shot"><video src="assets/video/menu.mp4" poster="assets/video/menu.webp" width="1648" height="896" muted loop playsinline preload="auto" aria-label="Clicking through the pages of the orinth settings menu"></video></div>
+<div class="shot"><video src="assets/video/menu.mp4" poster="assets/video/menu.webp" width="1440" height="918" muted loop playsinline preload="auto" aria-label="Clicking through the pages of the Orinth settings menu"></video></div>
 <p class="under">Press <code>K</code> or type <code>/orinth</code> to open the menu.</p>
 </div></div>
 
-<section class="wrap"><h2>Maps</h2>
-<p class="intro">Zoom in or show the whole area, turn place names on or off, and move or resize it.</p>
+<section class="wrap" id="dungeons"><h2>Dungeons</h2>
+<p class="intro">A map, the live score, 10 puzzle solvers, secret routes and helpers for the bosses.</p>
+<div class="sides"><div class="hud"><img src="assets/img/dungeon-map.webp" width="500" height="425" loading="lazy" alt="Dungeon map with the rooms found so far and three teammates on it"></div>
+<div class="hud"><img src="assets/img/dungeon-leap.webp" width="1648" height="760" loading="lazy" alt="Spirit Leap menu with a big button for each of four teammates"><div class="hud line"><img src="assets/img/hud-score.webp" width="327" height="213" loading="lazy" alt="Score panel: 284, S, 31 of 55 secrets, 3 of 5 crypts, mimic alive, 1 puzzle left"><img src="assets/img/hud-splits.webp" width="363" height="162" loading="lazy" alt="Dungeon splits with the time of each part of the run"></div></div></div>
+</section>
+
+<section class="band"><div class="wrap show">
+<div><h2>Item value</h2><p class="intro">Lowest BIN, Bazaar and NPC prices in the tooltip, and what the item costs to make with everything on it.</p></div>
+<img src="assets/img/item-value.webp" width="491" height="551" loading="lazy" alt="Tooltip of a chestplate with lowest BIN 20.2m, NPC sell 5k and craft value 63.87m">
+</div></section>
+
+<section class="wrap"><h2>Menus</h2>
+<p class="intro">Every item and its recipe, your whole storage on one screen, and a map to warp with.</p>
+<div class="duo even">
+<figure><img src="assets/img/storage.webp" width="1640" height="1036" loading="lazy" alt="Ender chest pages and backpacks next to each other, with a search bar"><figcaption>Storage</figcaption></figure>
+<figure><img src="assets/img/item-list.webp" width="1320" height="1050" loading="lazy" alt="A chest with the list of all SkyBlock items next to it and a search bar below"><figcaption>Item list and calculator</figcaption></figure>
+</div>
+<div class="wide"><img src="assets/img/warp-map.webp" width="1882" height="1028" loading="lazy" alt="Map of the SkyBlock islands with a button for every warp"></div>
+</section>
+
+<section class="wrap"><h2>Mining</h2>
+<p class="intro">Counts the ticks until your block breaks, marks what you are looking for, and has a map for each area.</p>
+<div class="maps">
+<figure><img src="assets/img/photo-timer.webp" width="960" height="720" loading="lazy" alt="A gemstone block filling up in red, at 10 of 19 ticks"><figcaption>Block timer</figcaption></figure>
+<figure><img src="assets/img/photo-ghost.webp" width="960" height="720" loading="lazy" alt="A ghost glowing bright blue"><figcaption>Ghosts</figcaption></figure>
+<figure><img src="assets/img/photo-chest.webp" width="960" height="720" loading="lazy" alt="A treasure chest with a yellow outline and 59s above it"><figcaption>Treasure chests</figcaption></figure>
+</div>
 <div class="maps">
 <figure><img src="assets/img/map-dwarven.webp" width="405" height="405" loading="lazy" alt="Map around the Cliffside Veins and Lava Springs"><figcaption><strong>Dwarven Mines</strong></figcaption></figure>
 <figure><img src="assets/img/map-glacite.webp" width="405" height="405" loading="lazy" alt="Map of the tunnels with the gemstone veins marked"><figcaption><strong>Glacite Tunnels</strong></figcaption></figure>
 <figure><img src="assets/img/map-hollows.webp" width="405" height="405" loading="lazy" alt="Map of the Hollows with the Temple, Divan, King, Khazad, City and Grotto marked"><figcaption><strong>Crystal Hollows</strong></figcaption></figure>
-</div></section>
+</div>
+</section>
 
 <section class="band"><div class="wrap show">
-<div><h2>Trackers</h2><p class="intro">Commissions, forge timers, the Sky Mall buff, and XP and powder per hour.</p></div>
+<div><h2>HUD</h2><p class="intro">Commissions, forge timers, XP per hour, pets, quiver, health bars and more. Move and resize all of it.</p></div>
 <div class="hud two"><img src="assets/img/hud-commissions.webp" width="516" height="183" loading="lazy" alt="Commissions panel: Corpse Looter done, Peridot Gemstone Collector 45%, Mineshaft Explorer 20%"><img src="assets/img/hud-forge.webp" width="528" height="164" loading="lazy" alt="Forge timers: Refined Diamond ready, Gemstone Mixture 2h 5m"><img src="assets/img/hud-skymall.webp" width="416" height="120" loading="lazy" alt="Sky Mall: +50 Mining Fortune, 12:34 left"><div class="hud"><img src="assets/img/hud-mining.webp" width="312" height="57" loading="lazy" alt="Mining XP 1.21M per hour"><img src="assets/img/hud-pet.webp" width="339" height="57" loading="lazy" alt="Scatha pet XP 2.90M per hour"></div></div>
-</div></section>
-
-<section class="wrap"><h2>Highlights</h2>
-<div class="maps">
-<figure><img src="assets/img/photo-timer.webp" width="960" height="720" loading="lazy" alt="A gemstone block filling up in red, at 10 of 19 ticks"><figcaption><strong>Block timer</strong><ul><li>Counts the ticks</li><li>Changes color before the break</li><li>Optional sound</li></ul></figcaption></figure>
-<figure><img src="assets/img/photo-ghost.webp" width="960" height="720" loading="lazy" alt="A ghost glowing bright blue"><figcaption><strong>Ghosts</strong><ul><li>Easy to see</li><li>Set how bright</li></ul></figcaption></figure>
-<figure><img src="assets/img/photo-chest.webp" width="960" height="720" loading="lazy" alt="A treasure chest with a yellow outline and 59s above it"><figcaption><strong>Treasure chests</strong><ul><li>Time left</li><li>Shows where to look</li></ul></figcaption></figure>
 </div></section>
 
 <section class="wrap pairs">
@@ -73,7 +92,7 @@
 </div></section>
 </main>
 <footer><div class="wrap">
-<p>orinth All Rights Reserved</p>
+<p>Orinth All Rights Reserved</p>
 <p class="row"><a data-link="modrinth" hidden>Modrinth</a><a data-link="curseforge" hidden>CurseForge</a><a data-link="github" hidden>GitHub</a><a data-link="discord" hidden>Discord</a></p>
 </div></footer>
 <script src="js/golem-data.js"></script>

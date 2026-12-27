@@ -1,4 +1,4 @@
-# orinth website
+# Orinth website
 
 https://orinthmod.github.io
 
