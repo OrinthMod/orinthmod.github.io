@@ -18,6 +18,12 @@ import urllib.request
 
 API = 'https://api.hypixel.net/v2/'
 TIERS = {name: i for i, name in enumerate('COMMON UNCOMMON RARE EPIC LEGENDARY MYTHIC'.split())}
+# What a pet needs for its highest level, by rarity. Their prices have +MAX behind the name.
+PET_EXP = [5624785, 8644220, 12626665, 18608500, 25353230, 25353230]
+DRAGONS = ('GOLDEN_DRAGON', 'JADE_DRAGON', 'ROSE_DRAGON')
+DRAGON_EXP = 210255385
+# Percent that a dungeon drop has on top at best.
+PERFECT = 50
 AT_ONCE = 4
 TRIES = 4
 # Fewer than this is not the whole Auction House.
@@ -104,6 +110,17 @@ def key(extra):
     return None if name in ('POTION', 'ATTRIBUTE_SHARD', 'NEW_YEAR_CAKE') else name.replace(':', '-')
 
 
+def best(name, extra):
+    """The second name of what is worth much more than others with the same ID, or None."""
+    if extra['id'] == 'PET':
+        kind, _, tier = name.rpartition(';')
+        return name + '+MAX' if json.loads(extra['petInfo']).get('exp', 0) >= (DRAGON_EXP if kind in DRAGONS else PET_EXP[int(tier)]) else None
+    # Dungeon drops with the highest score. The floor counts too.
+    if extra.get('baseStatBoostPercentage') == PERFECT:
+        return f"{name}+{PERFECT}" + (f"/{extra['item_tier']}" if 'item_tier' in extra else '')
+    return None
+
+
 def lowest(pages):
     bins, seen, odd = {}, set(), 0
     for page in pages:
@@ -113,13 +130,17 @@ def lowest(pages):
             seen.add(auction['uuid'])
             try:
                 item = nbt(gzip.decompress(base64.b64decode(auction['item_bytes'])))['i'][0]
-                name = key(item['tag']['ExtraAttributes'])
+                extra = item['tag']['ExtraAttributes']
+                name = key(extra)
+                top = best(name, extra) if name else None
                 price = auction['starting_bid'] / max(1, item.get('Count', 1))
             except (KeyError, IndexError, ValueError, TypeError, struct.error, OSError):
                 odd += 1
                 continue
             if name:
                 bins[name] = min(price, bins.get(name, price))
+                if top:
+                    bins[top] = min(price, bins.get(top, price))
     print(f'{len(seen)} auctions, {len(bins)} items, {odd} not read')
     if odd > len(seen) / 20:
         raise SystemExit('Too many could not be read')
