@@ -24,6 +24,7 @@ jobs:
           CF_PROJECT_ID: ${{ secrets.CF_PROJECT_ID }}
           WEBHOOK_RELEASES: ${{ secrets.WEBHOOK_RELEASES }}
           WEBHOOK_CHANGELOG: ${{ secrets.WEBHOOK_CHANGELOG }}
+          PING_ROLE_ID: ${{ secrets.PING_ROLE_ID }}
 
       - name: Save what has been posted
         if: always()
