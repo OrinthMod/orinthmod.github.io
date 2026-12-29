@@ -9,6 +9,7 @@ PROJECT = os.environ["CF_PROJECT_ID"]
 RELEASES = os.environ["WEBHOOK_RELEASES"]
 CHANGELOG = os.environ["WEBHOOK_CHANGELOG"]
 STATE = Path(__file__).with_name(f"seen_{PROJECT}.json")
+PING = os.environ.get("PING_ROLE_ID", "").strip()  # optional
 AGENT = "cf-to-discord/1.0"
 
 def cf(path):
@@ -18,7 +19,11 @@ def cf(path):
         return json.load(r)["data"]
 
 def post(url, embed):
-    body = json.dumps({"embeds": [embed], "allowed_mentions": {"parse": []}}).encode()
+    message = {"embeds": [embed], "allowed_mentions": {"parse": []}}
+    if PING:  # pings only work in "content", not inside an embed
+        message["content"] = f"<@&{PING}>"
+        message["allowed_mentions"]["roles"] = [PING]
+    body = json.dumps(message).encode()
     req = urllib.request.Request(url, data=body, headers={
         "Content-Type": "application/json", "User-Agent": AGENT})
     urllib.request.urlopen(req, timeout=30).close()
