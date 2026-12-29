@@ -84,7 +84,8 @@ def nbt(data):
                 found[name] = read(inner)
             return found
         if tag in (7, 11, 12):
-            at += take('i') * {7: 1, 11: 4, 12: 8}[tag]
+            size = take('i')
+            at += size * {7: 1, 11: 4, 12: 8}[tag]
             return None
         raise ValueError(f'tag {tag}')
 

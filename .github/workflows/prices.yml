@@ -26,6 +26,16 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/out"
           python3 -I prices/make_prices.py "$RUNNER_TEMP/out/v1.json.gz"
+      # What really sold, from tools/sold. The lowest prices must go on without it, so nothing here may fail. The last good file is kept.
+      - name: Get the sold prices
+        continue-on-error: true
+        run: |
+          cd "$RUNNER_TEMP/out"
+          if curl -fsS --compressed --max-time 30 https://orinth-sold.orinth.workers.dev/v1.json -o "$RUNNER_TEMP/sold.json" && python3 -I -c 'import json, sys; assert len(json.load(open(sys.argv[1]))["sold"]) > 100' "$RUNNER_TEMP/sold.json"; then
+            gzip -9nc "$RUNNER_TEMP/sold.json" > sold_v1.json.gz
+          else
+            curl -fsS --max-time 30 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/prices/sold_v1.json.gz" -o sold_v1.json.gz || rm -f sold_v1.json.gz
+          fi
       - name: Replace the old one
         env:
           TOKEN: ${{ github.token }}
@@ -34,6 +44,6 @@ jobs:
           git init -q -b prices
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add v1.json.gz
+          git add .
           git commit -q -m "Prices"
           git push -q --force "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" prices
