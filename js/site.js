@@ -146,30 +146,3 @@ $$("canvas[data-sky]").forEach(cv => {
   new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(cv);
   if (!still) setInterval(() => { if (seen && !document.hidden && W) { t++; draw(); } }, 90);
 });
-
-/* ---------- searching the features ---------- */
-const find = $("#find");
-if (find) {
-  const page = $("#features"), groups = $$(".group", page);
-  const words = e => e.textContent.toLowerCase().replace(/\u2019/g, "'");
-  const search = () => {
-    const q = find.value.toLowerCase().replace(/\u2019/g, "'").split(/\s+/).filter(Boolean);
-    let any = false;
-    groups.forEach(g => {
-      const name = words($("h2", g));
-      let inGroup = false;
-      $$(".part", g).forEach(p => {
-        const title = name + " " + words($("h3", p));
-        let inPart = false;
-        $$(".list > div", p).forEach(r => { const hit = q.every(w => (title + " " + words(r)).includes(w)); r.hidden = !hit; inPart = inPart || hit; });
-        p.hidden = !inPart; inGroup = inGroup || inPart;
-      });
-      g.hidden = !inGroup; any = any || inGroup;
-    });
-    page.classList.toggle("searching", q.length > 0);
-    $("#none").hidden = any;
-  };
-  find.addEventListener("input", search);
-  $$(".jump a").forEach(a => a.addEventListener("click", () => { if (find.value) { find.value = ""; search(); } }));
-  search();
-}
