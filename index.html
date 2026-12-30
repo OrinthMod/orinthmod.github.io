@@ -29,8 +29,12 @@
 <canvas class="stander" data-golem="mining" width="35" height="23" role="img" aria-label="The Orinth golem cracking open a geode"></canvas></div>
 </div>
 <div class="ground"><div class="wrap">
-<div class="shot"><video src="assets/video/menu.mp4" poster="assets/video/menu.webp" width="1440" height="918" muted loop playsinline preload="auto" aria-label="Clicking through the pages of the Orinth settings menu"></video></div>
-<p class="under">Press <code>K</code> or type <code>/orinth</code> to open the menu.</p>
+<div class="menu-room"><div class="menu" id="menu" role="group" aria-label="The settings menu of Orinth">
+<div class="m-top"><canvas data-head width="16" height="16" aria-hidden="true"></canvas><span class="m-title">Orinth</span><input class="m-search" type="text" placeholder="Search features" aria-label="Search the menu" autocomplete="off" spellcheck="false"><button class="m-tool m-game" type="button">Edit GUI</button><button class="m-tool m-game" type="button">Help</button></div>
+<div class="m-side"></div>
+<div class="m-list" tabindex="-1"><div class="m-golem" hidden><canvas data-golem="mining" width="35" height="23" role="img" aria-label="The golem mining"></canvas></div></div>
+</div></div>
+<p class="under">Try it out. In game you open it with <code>K</code> or <code>/orinth</code>.</p>
 </div></div>
 
 <section class="wrap" id="dungeons"><h2>Dungeons</h2>
@@ -114,5 +118,7 @@
 </div></footer>
 <script src="js/golem-data.js"></script>
 <script src="js/site.js"></script>
+<script src="js/menu-data.js"></script>
+<script src="js/menu.js"></script>
 </body>
 </html>

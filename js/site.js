@@ -84,16 +84,6 @@ if (stage) {
   say(); draw();
 }
 
-/* ---------- videos: play only in view, and can be paused ---------- */
-$$(".shot video").forEach(v => {
-  const box = v.closest(".shot"), b = document.createElement("button"); let user = still;
-  b.type = "button"; b.className = "pause"; b.innerHTML = '<svg class="i-pause" viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg><svg class="i-play" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg>';
-  const mark = () => { box.classList.toggle("paused", v.paused); b.setAttribute("aria-label", v.paused ? "Play video" : "Pause video"); };
-  b.onclick = () => { user = !v.paused; v.paused ? v.play() : v.pause(); };
-  v.onplay = v.onpause = mark; box.append(b); mark();
-  new IntersectionObserver(e => { if (e[0].isIntersecting) { if (!user) v.play().catch(() => { }); } else v.pause(); }, { threshold: .25 }).observe(v);
-});
-
 /* ---------- pictures: click for the full size ---------- */
 const box = $("dialog");
 if (box) { $$(".zoom").forEach(z => { z.onclick = () => { const i = $("img", z); $("img", box).src = z.dataset.full || i.src; $("img", box).alt = i.alt; box.showModal(); }; }); box.onclick = e => { if (e.target.tagName !== "IMG") box.close(); }; }
