@@ -26,7 +26,6 @@ code{font-family:var(--pixel);font-size:1.02em;color:var(--gem-hi);white-space:n
 .px{image-rendering:pixelated}
 .skip{position:absolute;left:1rem;top:-4rem;z-index:50;background:var(--gem-hi);color:#071019;padding:.6rem 1rem}
 .skip:focus{top:.6rem}
-.muted{color:var(--muted)}
 
 /* header */
 .top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid var(--line)}
@@ -73,7 +72,6 @@ section{padding-top:var(--gap)}
 .maps strong{color:var(--ink);font-weight:600}
 .maps ul{margin:.35rem 0 0;padding-left:1.1rem}.maps li::marker{color:var(--gem)}
 .show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2rem clamp(2rem,6vw,5.5rem);align-items:center}
-.show.tall{grid-template-columns:1fr}.show.tall img{width:100%}
 .hud{display:grid;gap:10px;justify-items:start}
 .mix{grid-template-columns:minmax(0,3fr) minmax(0,4fr);align-content:start}.mix img:first-child{grid-row:span 2}.mix img:last-child{align-self:end}
 @media(max-width:860px){.show{grid-template-columns:1fr}}
@@ -101,7 +99,6 @@ section{padding-top:var(--gap)}
 .jobs canvas{width:100%}
 .jobs figcaption{border-top:2px solid #5f7048;margin:0;padding-top:.6rem}
 @media(max-width:700px){.jobs{grid-template-columns:repeat(2,1fr);gap:1.6rem 1.2rem}.jobs figure:last-child{display:none}}
-
 
 footer{border-top:1px solid var(--line);margin-top:var(--gap);padding-block:1.6rem;color:var(--muted);font-size:.92rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem}
@@ -161,7 +158,7 @@ dialog button{display:block;margin:.6rem 0 0 auto}
 .sides{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,4vw,3rem);align-items:center;margin-top:clamp(2rem,4vw,3.25rem)}
 .sides .hud{gap:1.4rem}.hud.line{display:flex;gap:1rem;align-items:flex-start}.hud.line img{min-width:0;max-width:calc(50% - .5rem)}
 .duo.even{display:grid;grid-template-columns:minmax(0,1.583fr) minmax(0,1.257fr);gap:clamp(1rem,2.5vw,2rem);align-items:start;margin-top:clamp(2rem,4vw,3.25rem)}
-.duo.even img{width:100%;height:auto;border:1px solid var(--line)}
+.duo.even img{width:100%;height:auto;border:1px solid var(--line)}.duo.even img.small{width:auto;border:0}
 .wide{margin-top:clamp(2rem,4vw,3.25rem)}.wide img{width:100%}
 .maps + .maps strong{color:inherit;font-weight:400}
 .maps + .maps{margin-top:clamp(1.5rem,3vw,2.5rem)}
